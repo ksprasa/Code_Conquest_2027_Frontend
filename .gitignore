@@ -1,0 +1,19 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+.vite/
+coverage/
+
+# engine replays dropped in for testing the /viewer page
+replay*.json
+public/_test*.json
+
+# editors
+.vscode/
+.idea/
