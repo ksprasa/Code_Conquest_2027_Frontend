@@ -80,7 +80,7 @@ mockMatches.push({
 });
 
 export const mockAnnouncements: Announcement[] = [
-  { id: "a1", title: "Registration is open", body: "Form a team of 1 to 4. Registration stays open until prelims end on Dec 10.", postedAt: "2026-11-20T09:00:00Z" },
+  { id: "a1", title: "Registration is open", body: "Form a team of 2 or 3. Registration stays open until prelims end on Dec 10.", postedAt: "2026-11-20T09:00:00Z" },
   { id: "a2", title: "Prelims dates", body: "Prelims run Dec 4–10; the finals are on Jan 5.", postedAt: "2026-11-21T12:00:00Z" },
   { id: "a3", title: "Rules drop with prelims", body: "The full rulebook, bot API and replay viewer go live when prelims open.", postedAt: "2026-11-22T08:00:00Z" },
 ];

@@ -7,7 +7,7 @@ import { formatDate, useAsync } from "../hooks";
 const FACTS: [string, string][] = [
   ["1v1", "ranked prelims"],
   ["FFA", "free-for-all finals"],
-  ["1–4", "people per team"],
+  ["2–3", "people per team"],
 ];
 
 export default function Home() {
@@ -43,7 +43,7 @@ export default function Home() {
 
       <section className="container section home-steps">
         {[
-          ["1", "Build a team", "Sign up and register a team of 1–4. Every team starts with an Elo rating of 1200."],
+          ["1", "Build a team", "Sign up and register a team of 2–3. Every team starts with an Elo rating of 1200."],
           ["2", "Write a bot", "One program reads the map every turn and commands all your rovers. Any language that runs from a command line."],
           ["3", "Climb the ladder", "Ranked 1v1 prelims pair you by Elo. The best teams meet in a free-for-all final."],
         ].map(([n, t, d], i) => (

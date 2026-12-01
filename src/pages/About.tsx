@@ -15,10 +15,9 @@ export default function About() {
           and adapt.
         </p>
       </div>
-      <div className="grid-3 section">
-        <Card title="Who can enter">Students and enthusiasts. Teams of 1 to 4 people.</Card>
+      <div className="grid-2 section">
+        <Card title="Who can enter">Students and enthusiasts. Teams of 2 or 3 people.</Card>
         <Card title="Format">Elo-paired 1v1 prelims, then a free-for-all final among the top teams.</Card>
-        <Card title="Organisers">Placeholder: add the organising team, sponsors and logos here.</Card>
       </div>
     </div>
   );

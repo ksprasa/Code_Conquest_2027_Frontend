@@ -37,7 +37,7 @@ To use real auth, run the backend on port 4000 (see its README) and keep `VITE_M
 |---|---|---|
 | `/` | Home | Hero, how it works, announcements, top 5 teams |
 | `/about` | About | What the competition is, who can enter |
-| `/rules`, `/docs`, `/leaderboard`, `/matches`, `/viewer` | Coming soon | Closed until prelims open (`ComingSoon.tsx`) |
+| `/rules`, `/docs`, `/leaderboard`, `/matches`, `/viewer`, `/submit` | Coming soon | Closed until prelims open (`ComingSoon.tsx`) |
 | `/schedule` | Schedule | Timeline of competition dates |
 | `/faq` | FAQ | Collapsible questions |
 | `/contact` | Contact | Contact form |
@@ -45,7 +45,6 @@ To use real auth, run the backend on port 4000 (see its README) and keep `VITE_M
 | `/verify-email` | Verify email | Enter the 6-digit code emailed after signup |
 | `/register-team` | Team registration | Team name, country, phone, teammate invites, rules agreement |
 | `/team` | Team dashboard | Rank, Elo, W/L, members, invite, settings |
-| `/submit` | Bot submission | Drag-and-drop upload (Python or C++), notes, history, set active |
 | `/profile` | Profile | Edit details, change password |
 | `/admin` | Organiser dashboard | Placeholder admin tools (not in the nav) |
 | `*` | 404 | Not found |

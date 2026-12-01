@@ -1,7 +1,7 @@
 import { PageHeader } from "../components/ui";
 
 const faqs: [string, string][] = [
-  ["How big can a team be?", "1 to 4 members."],
+  ["How big can a team be?", "2 or 3 members."],
   ["Which languages are supported?", "Python and C++."],
   ["When does registration close?", "Registration stays open until prelims end on Dec 10."],
   ["Can I change my bot during the competition?", "Yes. Upload as often as you like; your active submission is used for your ranked matches."],

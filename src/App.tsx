@@ -18,7 +18,6 @@ import Profile from "./pages/Profile";
 import RegisterTeam from "./pages/RegisterTeam";
 import Schedule from "./pages/Schedule";
 import Signup from "./pages/Signup";
-import Submit from "./pages/Submit";
 import Team from "./pages/Team";
 import VerifyEmail from "./pages/VerifyEmail";
 
@@ -55,7 +54,7 @@ export default function App() {
           {/* Signed-in (TODO: wrap in a <RequireAuth> guard once backend auth exists) */}
           <Route path="register-team" element={<RegisterTeam />} />
           <Route path="team" element={<Team />} />
-          <Route path="submit" element={<Submit />} />
+          <Route path="submit" element={<ComingSoon what="Bot submissions" />} />
           <Route path="profile" element={<Profile />} />
 
           {/* Organisers (TODO: admin role guard) */}

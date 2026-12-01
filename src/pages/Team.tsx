@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import api from "../api/client";
 import { Card, Loading, PageHeader, Stat } from "../components/ui";
 import { useAsync } from "../hooks";
@@ -12,7 +11,7 @@ export default function Team() {
       <PageHeader
         title={team.name}
         subtitle={team.country}
-        actions={<><Link to="/submit" className="btn btn-primary">Upload bot</Link></>}
+        actions={<span className="muted small">Bot submissions open with prelims</span>}
       />
       <div className="stats">
         <Stat label="Rank" value={`#${team.rank}`} />

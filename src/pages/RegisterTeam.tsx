@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 import api from "../api/client";
 import { Card, ErrorNote, Field, Notice, PageHeader } from "../components/ui";
 
-const MAX_MEMBERS = 4;
+const MIN_MEMBERS = 2;
+const MAX_MEMBERS = 3;
 
 export default function RegisterTeam() {
   const nav = useNavigate();
@@ -20,6 +21,7 @@ export default function RegisterTeam() {
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (emails.filter(Boolean).length < MIN_MEMBERS - 1) return setError(`Teams need ${MIN_MEMBERS} to ${MAX_MEMBERS} members: invite at least one teammate.`);
     if (!agree) return setError("You must accept the rules.");
     setBusy(true); setError(null);
     try {
@@ -49,11 +51,11 @@ export default function RegisterTeam() {
           </Field>
 
           <fieldset className="fieldset">
-            <legend>Teammates ({emails.length}/{MAX_MEMBERS - 1} invites)</legend>
+            <legend>Teammates ({emails.length}/{MAX_MEMBERS - 1} invites, at least {MIN_MEMBERS - 1})</legend>
             {emails.map((em, i) => (
               <div className="row" key={i}>
-                <input type="email" placeholder="teammate@example.com" value={em} onChange={(e) => setEmail(i, e.target.value)} />
-                <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEmails(emails.filter((_, j) => j !== i))} aria-label="Remove">✕</button>
+                <input type="email" required={i < MIN_MEMBERS - 1} placeholder="teammate@example.com" value={em} onChange={(e) => setEmail(i, e.target.value)} />
+                {emails.length > MIN_MEMBERS - 1 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setEmails(emails.filter((_, j) => j !== i))} aria-label="Remove">✕</button>}
               </div>
             ))}
             {emails.length < MAX_MEMBERS - 1 && (
