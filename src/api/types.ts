@@ -13,21 +13,24 @@ export interface User {
 }
 
 export interface TeamMember {
-  userId: Id;
-  username: string;
+  name: string;
+  email: string;
   role: "captain" | "member";
+  /** Teammates only: whether their invite email has been sent. */
+  invited?: boolean;
 }
 
 export interface Team {
   id: Id;
   name: string;
-  country: string;
   members: TeamMember[];
   elo: number;
-  rank: number;
+  /** null until ranked matches have been played. */
+  rank: number | null;
   wins: number;
   losses: number;
   activeSubmissionId?: Id;
+  createdAt: string;
 }
 
 export type Language = "Python" | "C++";
@@ -96,18 +99,24 @@ export interface LoginRequest {
   password: string;
 }
 
+/** Teams are 2-3 people: the person signing up (captain) plus 1-2 teammates. */
+export const MIN_TEAMMATES = 1;
+export const MAX_TEAMMATES = 2;
+
+export interface TeammateInput {
+  name: string;
+  email: string;
+}
+
 export interface SignupRequest {
   username: string;
   email: string;
   password: string;
   displayName: string;
-}
-
-export interface TeamRegistrationRequest {
-  name: string;
-  country: string;
-  memberEmails: string[];
-  contactPhone?: string;
-  agreeToRules: boolean;
+  /** Registered together with the account; the signing-up user becomes captain. */
+  team: {
+    name: string;
+    members: TeammateInput[];
+  };
 }
 

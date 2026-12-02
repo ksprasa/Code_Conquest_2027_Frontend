@@ -13,7 +13,7 @@ export default function VerifyEmail() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(params.get("sent") ? `We sent a 6-digit code to ${params.get("email")}.` : null);
-  const next = params.get("next") ?? "/register-team";
+  const next = params.get("next") ?? "/team";
 
   const onSubmit = async (e: FormEvent) => {
     e.preventDefault();

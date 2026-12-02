@@ -3,7 +3,8 @@
  * (and a nav link in components/Layout.tsx if it should be in the header).
  */
 import { useEffect } from "react";
-import { Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { useAuth } from "./auth";
 import Layout from "./components/Layout";
 import About from "./pages/About";
 import Admin from "./pages/Admin";
@@ -15,7 +16,6 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Profile from "./pages/Profile";
-import RegisterTeam from "./pages/RegisterTeam";
 import Schedule from "./pages/Schedule";
 import Signup from "./pages/Signup";
 import Team from "./pages/Team";
@@ -25,6 +25,12 @@ function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => window.scrollTo(0, 0), [pathname]);
   return null;
+}
+
+/** Teams are registered as part of signup; keep old /register-team links working. */
+function RegisterTeamRedirect() {
+  const { user } = useAuth();
+  return <Navigate to={user ? "/team" : "/signup"} replace />;
 }
 
 export default function App() {
@@ -52,7 +58,7 @@ export default function App() {
           <Route path="verify-email" element={<VerifyEmail />} />
 
           {/* Signed-in (TODO: wrap in a <RequireAuth> guard once backend auth exists) */}
-          <Route path="register-team" element={<RegisterTeam />} />
+          <Route path="register-team" element={<RegisterTeamRedirect />} />
           <Route path="team" element={<Team />} />
           <Route path="submit" element={<ComingSoon what="Bot submissions" />} />
           <Route path="profile" element={<Profile />} />

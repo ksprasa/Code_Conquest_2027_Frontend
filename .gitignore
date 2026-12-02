@@ -17,3 +17,12 @@ public/_test*.json
 # editors
 .vscode/
 .idea/
+
+# vite local overrides, SSR build
+*.local
+dist-ssr/
+
+# editor swap files, OS junk
+*.swp
+*~
+Thumbs.db

@@ -29,17 +29,17 @@ export const mockUser: User = {
 export const mockTeam: Team = {
   id: "t1",
   name: "Team #1",
-  country: "India",
   members: [
-    { userId: "u1", username: "member1", role: "captain" },
-    { userId: "u2", username: "Member #2", role: "member" },
-    { userId: "u3", username: "Member #3", role: "member" },
+    { name: "Member #1", email: "you@example.com", role: "captain" },
+    { name: "Member #2", email: "member2@example.com", role: "member", invited: true },
+    { name: "Member #3", email: "member3@example.com", role: "member", invited: true },
   ],
   elo: 1820,
   rank: 1,
   wins: 24,
   losses: 3,
   activeSubmissionId: "s3",
+  createdAt: "2026-11-01T10:00:00Z",
 };
 
 export const mockSubmissions: Submission[] = [

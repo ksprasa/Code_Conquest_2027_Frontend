@@ -69,6 +69,7 @@ main { flex: 1; }
 .section { margin-top: 24px; }
 .center { text-align: center; }
 .muted { color: var(--muted); }
+.muted-inline { color: var(--muted); }
 .small { font-size: 0.85rem; }
 .link { color: var(--accent); }
 .link:hover { text-decoration: underline; }
@@ -149,6 +150,7 @@ textarea { resize: vertical; }
 .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
 .search { width: 260px; max-width: 100%; }
 .auth-page { max-width: 460px; }
+.auth-page.wide { max-width: 640px; }
 .dropzone { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 32px 16px; border: 2px dashed var(--border); border-radius: var(--radius); text-align: center; cursor: pointer; background: var(--bg-2); }
 .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: var(--accent-soft); }
 

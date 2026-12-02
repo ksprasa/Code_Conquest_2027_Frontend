@@ -1,20 +1,60 @@
+import { useEffect, useState, type FormEvent } from "react";
+import { Navigate } from "react-router-dom";
 import api from "../api/client";
-import { Card, Loading, PageHeader, Stat } from "../components/ui";
-import { useAsync } from "../hooks";
+import { MAX_TEAMMATES, MIN_TEAMMATES, type Team as TeamData } from "../api/types";
+import { useAuth } from "../auth";
+import { Card, ErrorNote, Loading, Notice, PageHeader, Stat } from "../components/ui";
+import { formatDate, useAsync } from "../hooks";
+
+const MAX_MEMBERS = MAX_TEAMMATES + 1;
+const MIN_MEMBERS = MIN_TEAMMATES + 1;
 
 export default function Team() {
-  const { data: team, loading } = useAsync(() => api.teams.mine());
+  const { user } = useAuth();
+  if (!user) return <Navigate to="/login" replace />;
+  return <TeamView />;
+}
+
+function TeamView() {
+  const { data, loading, error } = useAsync(() => api.teams.mine());
+  const [team, setTeam] = useState<TeamData | null>(null);
+  useEffect(() => { if (data) setTeam(data); }, [data]);
+
+  const [invite, setInvite] = useState({ name: "", email: "" });
+  const [busy, setBusy] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
+  const run = async (action: () => Promise<TeamData>, success: string) => {
+    setBusy(true); setActionError(null); setInfo(null);
+    try { setTeam(await action()); setInfo(success); return true; }
+    catch (err) { setActionError(err instanceof Error ? err.message : "Something went wrong"); return false; }
+    finally { setBusy(false); }
+  };
+
+  const onInvite = async (e: FormEvent) => {
+    e.preventDefault();
+    const body = { name: invite.name.trim(), email: invite.email.trim() };
+    if (await run(() => api.teams.invite(body), `Invite sent to ${body.email}.`)) setInvite({ name: "", email: "" });
+  };
+
+  const onRemove = (email: string) => {
+    if (!window.confirm(`Remove ${email} from the team?`)) return;
+    void run(() => api.teams.remove(email), `Removed ${email}.`);
+  };
+
+  if (error) return <div className="container page"><ErrorNote message={error} /></div>;
   if (loading || !team) return <div className="container page"><Loading /></div>;
 
   return (
     <div className="container page">
       <PageHeader
         title={team.name}
-        subtitle={team.country}
+        subtitle={`${team.members.length} members · registered ${formatDate(team.createdAt)}`}
         actions={<span className="muted small">Bot submissions open with prelims</span>}
       />
       <div className="stats">
-        <Stat label="Rank" value={`#${team.rank}`} />
+        <Stat label="Rank" value={team.rank == null ? "—" : `#${team.rank}`} />
         <Stat label="Elo" value={team.elo} />
         <Stat label="Wins" value={team.wins} />
         <Stat label="Losses" value={team.losses} />
@@ -23,13 +63,35 @@ export default function Team() {
         <Card title="Members">
           <ul className="member-list">
             {team.members.map((m) => (
-              <li key={m.userId}><span className="avatar">{m.username[0].toUpperCase()}</span>{m.username}<span className="muted small">{m.role}</span></li>
+              <li key={m.email}>
+                <span className="avatar">{(m.name[0] ?? "?").toUpperCase()}</span>
+                <span>{m.name}<br /><span className="small muted-inline">{m.email}</span></span>
+                <span className="muted small">
+                  {m.role === "captain" ? "captain" : m.invited ? "invited" : "invite pending"}
+                </span>
+                {m.role === "member" && team.members.length > MIN_MEMBERS && (
+                  <button type="button" className="btn btn-ghost btn-sm" disabled={busy}
+                    onClick={() => onRemove(m.email)} aria-label={`Remove ${m.name}`}>✕</button>
+                )}
+              </li>
             ))}
           </ul>
-          <div className="row">
-            <input type="email" placeholder="Invite by email" />
-            <button className="btn btn-ghost btn-sm" title="BACKEND HOOK: POST /api/teams/:id/invites">Invite</button>
-          </div>
+          {info && <Notice tone="success">{info}</Notice>}
+          {actionError && <ErrorNote message={actionError} />}
+          {team.members.length < MAX_MEMBERS ? (
+            <form className="stack" onSubmit={onInvite}>
+              <span className="field-label">Invite a teammate</span>
+              <div className="row">
+                <input required maxLength={60} placeholder="Full name" value={invite.name}
+                  onChange={(e) => setInvite({ ...invite, name: e.target.value })} />
+                <input type="email" required placeholder="teammate@example.com" value={invite.email}
+                  onChange={(e) => setInvite({ ...invite, email: e.target.value })} />
+                <button className="btn btn-ghost btn-sm" disabled={busy}>{busy ? "Sending…" : "Invite"}</button>
+              </div>
+            </form>
+          ) : (
+            <p className="muted small">Your team is full ({MAX_MEMBERS} members). Remove someone to invite a replacement.</p>
+          )}
         </Card>
         <Card title="Team settings">
           <p className="muted small">Placeholder actions. None of these are wired up yet.</p>

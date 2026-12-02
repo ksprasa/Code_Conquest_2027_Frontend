@@ -11,7 +11,7 @@
  */
 import type {
   Announcement, LeaderboardEntry, LoginRequest, Match, Language, MessageResponse,
-  SignupRequest, Submission, Team, TeamRegistrationRequest, User,
+  SignupRequest, Submission, Team, TeammateInput, User,
 } from "./types";
 import {
   mockAnnouncements, mockLeaderboard, mockMatches, mockSubmissions, mockTeam, mockUser,
@@ -83,12 +83,18 @@ export const users = {
 };
 
 // ---------- Teams ----------
+// Teams are created at signup, so "my team" is live whenever auth is.
 export const teams = {
-  register: (body: TeamRegistrationRequest) =>
-    USE_MOCKS ? mock({ ...mockTeam, name: body.name, country: body.country })
-      : request<Team>("/teams", { method: "POST", body: JSON.stringify(body) }),
   get: (id: string) => (USE_MOCKS ? mock(mockTeam) : request<Team>(`/teams/${id}`)),
-  mine: () => (USE_MOCKS ? mock(mockTeam) : request<Team>("/teams/me")),
+  mine: () => (MOCK_AUTH ? mock(mockTeam) : request<Team>("/teams/me")),
+  /** Adds a teammate to your team and emails them an invite. Returns the updated team. */
+  invite: (body: TeammateInput) =>
+    MOCK_AUTH ? mock<Team>({ ...mockTeam, members: [...mockTeam.members.slice(0, 2), { ...body, role: "member", invited: true }] })
+      : request<Team>("/teams/me/members", post(body)),
+  /** Removes a teammate (not the captain). Returns the updated team. */
+  remove: (email: string) =>
+    MOCK_AUTH ? mock<Team>({ ...mockTeam, members: mockTeam.members.filter((m) => m.email !== email) })
+      : request<Team>(`/teams/me/members/${encodeURIComponent(email)}`, { method: "DELETE" }),
 };
 
 // ---------- Submissions ----------
