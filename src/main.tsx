@@ -24,7 +24,7 @@ class ErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean
     return (
       <div style={{ padding: "3rem 1.5rem", textAlign: "center", fontFamily: "system-ui, sans-serif" }}>
         <h1>Something went wrong</h1>
-        <p>Please reload the page. If it keeps happening, contact the organisers.</p>
+        <p>Please reload the page. If it keeps happening, let the organisers know.</p>
         <button onClick={() => window.location.reload()}>Reload</button>
       </div>
     );

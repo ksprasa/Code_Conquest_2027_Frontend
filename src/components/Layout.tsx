@@ -83,7 +83,6 @@ export default function Layout() {
             <Link to="/about">About</Link>
             <Link to="/faq">FAQ</Link>
             <Link to="/rules">Rules</Link>
-            <Link to="/contact">Contact</Link>
           </span>
         </div>
       </footer>

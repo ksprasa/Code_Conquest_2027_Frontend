@@ -10,7 +10,6 @@ import About from "./pages/About";
 import Admin from "./pages/Admin";
 import ComingSoon from "./pages/ComingSoon";
 import Viewer from "./pages/Viewer";
-import Contact from "./pages/Contact";
 import Docs from "./pages/Docs";
 import Faq from "./pages/Faq";
 import ForgotPassword from "./pages/ForgotPassword";
@@ -54,7 +53,6 @@ export default function App() {
           <Route path="docs" element={<Navigate to="/rules/bot-api" replace />} />
           <Route path="schedule" element={<Schedule />} />
           <Route path="faq" element={<Faq />} />
-          <Route path="contact" element={<Contact />} />
           <Route path="leaderboard" element={<Leaderboard />} />
           <Route path="matches/*" element={<ComingSoon what="Matches" />} />
           <Route path="viewer" element={<Viewer />} />
