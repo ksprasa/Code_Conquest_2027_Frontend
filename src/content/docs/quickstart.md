@@ -39,8 +39,24 @@ The engine prints the result and writes `replay.json`. Your bot's stderr goes to
 
 ## 4. Watch the replay
 
-Open the [Viewer](/viewer) and drop `replay.json` onto it. You can scrub turns, follow any team's fog of war and hover tiles to inspect them.
+The replay viewer on the site is coming soon. Until then, use the command-line tool or the VS Code extension below: both open replays in a built-in viewer. During the first days of prelims we also email you the replays of your ranked matches.
 
-## 5. Submit
+## 5. Optional: the `cq` tool and VS Code extension
 
-Upload your bot folder on the [Submit](/submit) page once you're happy with it.
+The starter kit has a `tools/` folder with two helpers. They run on Linux and macOS; on Windows use WSL. You need Python 3 and a C++ compiler (g++).
+
+```
+pip install tools/code_conquest_cli-0.1.0-py3-none-any.whl
+cq setup Engine                   # once
+cq new mybot                      # or: cq new mybot --lang cpp
+cq run mybot --open               # play the starter bot and open the replay
+cq run mybot -s 7 --size 40x24    # pick a seed and map size
+cq bench mybot                    # win rate over many seeds
+cq check mybot                    # sanity-check before you submit
+```
+
+For VS Code: `code --install-extension tools/code-conquest-0.1.0.vsix`. It adds commands for running, benchmarking and checking your bot, and shows replays inside the editor.
+
+## 6. Submit
+
+Zip your bot folder (it must contain `bot.cmd`, at the top or inside one folder) and upload the `.zip` on the [Submit](/submit) page once you're happy with it. Limits: 1 MB zip, 2 MB unzipped, 50 files, 6 uploads per hour. We keep your newest 20 and run your **active** submission in ranked matches.
