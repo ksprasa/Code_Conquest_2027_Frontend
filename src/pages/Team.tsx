@@ -24,6 +24,7 @@ function TeamView({ email }: { email: string }) {
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
+  const [leaveError, setLeaveError] = useState<string | null>(null);
 
   const run = async (action: () => Promise<TeamData>, success: string) => {
     setBusy(true); setActionError(null); setInfo(null);
@@ -41,6 +42,13 @@ function TeamView({ email }: { email: string }) {
   const onRemove = (email: string) => {
     if (!window.confirm(`Remove ${email} from the team?`)) return;
     void run(() => api.teams.remove(email), `Removed ${email}.`);
+  };
+
+  const onLeave = async () => {
+    if (!window.confirm("Leave this team? You will lose access to its submissions.")) return;
+    setLeaveError(null);
+    try { await api.teams.leave(); window.location.assign("/"); }
+    catch (err) { setLeaveError(err instanceof Error ? err.message : "Couldn't leave the team"); }
   };
 
   if (error) return <div className="container page"><ErrorNote message={error} /></div>;
@@ -97,13 +105,13 @@ function TeamView({ email }: { email: string }) {
             <p className="muted small">Your team is full ({MAX_MEMBERS} members). Remove someone to invite a replacement.</p>
           )}
         </Card>
-        {isCaptain && <Card title="Team settings">
-          <p className="muted small">Placeholder actions. None of these are wired up yet.</p>
-          <div className="stack">
-            <button className="btn btn-ghost">Edit team details</button>
-            <button className="btn btn-ghost">Transfer captaincy</button>
-            <button className="btn btn-danger">Leave team</button>
-          </div>
+        {!isCaptain && <Card title="Leave team">
+          <p className="muted small">
+            Leaving removes you from this team. Your captain can add you back or invite someone else.
+            A team needs at least 2 members, so ask your captain to add a replacement first if you're one of two.
+          </p>
+          {leaveError && <ErrorNote message={leaveError} />}
+          <button className="btn btn-danger" onClick={onLeave}>Leave team</button>
         </Card>}
       </div>
     </div>

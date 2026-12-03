@@ -1,8 +1,12 @@
+import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/client";
 import HeroBackdrop from "../components/HeroBackdrop";
+import MiniReplay from "../components/MiniReplay";
 import { Card, Loading } from "../components/ui";
 import { formatDate, useAsync } from "../hooks";
+import { DEMOS } from "../replay/demos";
+import { useHeroReplay } from "../replay/hero";
 
 const FACTS: [string, string][] = [
   ["1v1", "ranked prelims"],
@@ -10,8 +14,20 @@ const FACTS: [string, string][] = [
   ["2–3", "people per team"],
 ];
 
+const SHOWCASE: { demo: string; title: string; text: string; to: string }[] = [
+  { demo: "transfer", title: "Build supply chains", text: "Miners hand ore to carriers and never leave the rich ground.", to: "/rules/transfers" },
+  { demo: "portals", title: "Find the shortcuts", text: "Portals link distant corners, but you can't see where until you go.", to: "/rules/portals" },
+  { demo: "combat", title: "Make conflict pay", text: "Every kill earns a bounty and drops cargo for anyone to grab.", to: "/rules/combat" },
+];
+
+function ShowcaseClip({ name }: { name: string }) {
+  const d = useMemo(() => DEMOS[name](), [name]);
+  return <MiniReplay replay={d.replay} notes={d.notes} fog={d.fog ?? null} controls={false} tps={2.6} className="mini-card" />;
+}
+
 export default function Home() {
   const { data: news, loading } = useAsync(() => api.announcements.list());
+  const hero = useHeroReplay();
 
   return (
     <>
@@ -38,6 +54,15 @@ export default function Home() {
               {FACTS.map(([n, l]) => <div key={l}><strong>{n}</strong><span>{l}</span></div>)}
             </div>
           </div>
+          <div className="hero-match rise" style={{ animationDelay: "300ms" }}>
+            <div className="hero-match-frame">
+              <span className="hero-live-badge"><i /> Replay</span>
+              {hero
+                ? <MiniReplay replay={hero} controls={false} tps={6} from={20} maxCell={20} className="mini-hero" />
+                : <div className="hero-match-loading" />}
+            </div>
+            <p className="hero-match-caption">A real 1v1 game: miners and carriers (Forge) against raiders.</p>
+          </div>
         </div>
       </section>
 
@@ -53,6 +78,24 @@ export default function Home() {
             <p>{d}</p>
           </div>
         ))}
+      </section>
+
+      <section className="container section">
+        <div className="home-showcase-head">
+          <h2>The rules, in motion</h2>
+          <Link to="/rules" className="link">All rules →</Link>
+        </div>
+        <div className="grid-3 home-showcase">
+          {SHOWCASE.map((s) => (
+            <Link key={s.demo} to={s.to} className="showcase-card">
+              <ShowcaseClip name={s.demo} />
+              <div className="showcase-text">
+                <strong>{s.title}</strong>
+                <span>{s.text}</span>
+              </div>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="container section">

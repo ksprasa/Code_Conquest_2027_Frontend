@@ -101,6 +101,8 @@ export const teams = {
   invite: (body: TeammateInput) =>
     MOCK_AUTH ? mock<Team>({ ...mockTeam, members: [...mockTeam.members.slice(0, 2), { ...body, role: "member", invited: true }] })
       : request<Team>("/teams/me/members", post(body)),
+  /** A teammate (not the captain) leaves their team. */
+  leave: () => (MOCK_AUTH ? mock(undefined) : request<void>("/teams/me/membership", { method: "DELETE" })),
   /** Removes a teammate (not the captain). Returns the updated team. */
   remove: (email: string) =>
     MOCK_AUTH ? mock<Team>({ ...mockTeam, members: mockTeam.members.filter((m) => m.email !== email) })
