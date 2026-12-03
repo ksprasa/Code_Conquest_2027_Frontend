@@ -93,7 +93,9 @@ export default function Submit() {
             <button className="btn btn-primary" disabled={busy || !open}>{busy ? "Uploading…" : "Upload submission"}</button>
             <p className="muted small">
               Zip your bot folder: it must contain <span className="mono">bot.cmd</span> (at the top, or inside one
-              folder). Up to 50 files and 2 MB unzipped, 6 uploads per hour. We keep your latest 20.
+              folder) plus your source files, and a <span className="mono">Makefile</span> for C++. Up to 50 files and
+              2 MB unzipped, 6 uploads per hour. We keep your latest 20.
+              {" "}<Link to="/rules/submitting" className="link">Full guide →</Link>
             </p>
           </form>
         </Card>
