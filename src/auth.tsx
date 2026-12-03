@@ -1,17 +1,19 @@
 /**
  * Auth context. Keeps the signed-in user + JWT in memory and localStorage.
- * Flow: signup → (email code) → verifyOtp → signed in. Login returns 403 for
+ * Flow: signup (captain) or join (invited teammate) → (email code) → verifyOtp → signed in. Login returns 403 for
  * unverified accounts; the Login page then sends the user to /verify-email.
  */
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import api, { ApiError, TOKEN_KEY } from "./api/client";
-import type { LoginRequest, SignupRequest, User } from "./api/types";
+import type { JoinRequest, LoginRequest, SignupRequest, User } from "./api/types";
 
 interface AuthState {
   user: User | null;
   login: (body: LoginRequest) => Promise<void>;
   /** Creates the account and triggers the verification email. Does not sign in. */
   signup: (body: SignupRequest) => Promise<void>;
+  /** Invited teammate creates their login and gets a verification email. Does not sign in. */
+  join: (body: JoinRequest) => Promise<void>;
   verifyOtp: (email: string, code: string) => Promise<void>;
   resendOtp: (email: string) => Promise<void>;
   logout: () => Promise<void>;
@@ -58,6 +60,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user,
     login: async (body) => { const r = await api.auth.login(body); persist(r.user, r.token); },
     signup: async (body) => { await api.auth.signup(body); },
+    join: async (body) => { await api.auth.join(body); },
     verifyOtp: async (email, code) => { const r = await api.auth.verifyOtp(email, code); persist(r.user, r.token); },
     resendOtp: async (email) => { await api.auth.resendOtp(email); },
     logout: async () => {

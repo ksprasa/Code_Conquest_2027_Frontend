@@ -38,7 +38,7 @@ export default function Signup() {
   return (
     <div className="container page auth-page wide">
       <Card title="Register your team">
-        <p className="small muted">Code Conquest is played in teams of 2 or 3. You'll be the team captain and sign in for the team. Your teammates get an invite email once you verify your email.</p>
+        <p className="small muted">Code Conquest is played in teams of 2 or 3. You'll be the team captain and manage the team. Once you verify your email, your teammates get an invite to create their own login.</p>
         {error && <ErrorNote message={error} />}
         <form className="form" onSubmit={onSubmit}>
           <fieldset className="fieldset">

@@ -10,7 +10,7 @@
  * No page component needs to change.
  */
 import type {
-  Announcement, LeaderboardEntry, LoginRequest, Match, Language, MessageResponse,
+  Announcement, JoinRequest, LeaderboardEntry, LoginRequest, Match, Language, MessageResponse,
   SignupRequest, Submission, Team, TeammateInput, User,
 } from "./types";
 import {
@@ -64,6 +64,10 @@ export const auth = {
   signup: (body: SignupRequest) =>
     MOCK_AUTH ? mock<MessageResponse>({ ok: true, message: "mock: use any code" })
       : request<MessageResponse>("/auth/signup", post(body)),
+  /** Invited teammate creates their own (unverified) login; the backend emails a code. */
+  join: (body: JoinRequest) =>
+    MOCK_AUTH ? mock<MessageResponse>({ ok: true, message: "mock: use any code" })
+      : request<MessageResponse>("/auth/join", post(body)),
   /** Verifies the emailed code and signs the user in. */
   verifyOtp: (email: string, code: string) =>
     MOCK_AUTH ? mock<AuthResponse>({ user: { ...mockUser, email }, token: "mock-token" })

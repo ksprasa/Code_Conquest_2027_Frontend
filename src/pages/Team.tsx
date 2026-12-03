@@ -12,10 +12,10 @@ const MIN_MEMBERS = MIN_TEAMMATES + 1;
 export default function Team() {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
-  return <TeamView />;
+  return <TeamView email={user.email} />;
 }
 
-function TeamView() {
+function TeamView({ email }: { email: string }) {
   const { data, loading, error } = useAsync(() => api.teams.mine());
   const [team, setTeam] = useState<TeamData | null>(null);
   useEffect(() => { if (data) setTeam(data); }, [data]);
@@ -45,6 +45,8 @@ function TeamView() {
 
   if (error) return <div className="container page"><ErrorNote message={error} /></div>;
   if (loading || !team) return <div className="container page"><Loading /></div>;
+  // Teammates can see the team; only the captain can change who's on it.
+  const isCaptain = team.members.some((m) => m.role === "captain" && m.email.toLowerCase() === email.toLowerCase());
 
   return (
     <div className="container page">
@@ -67,9 +69,9 @@ function TeamView() {
                 <span className="avatar">{(m.name[0] ?? "?").toUpperCase()}</span>
                 <span>{m.name}<br /><span className="small muted-inline">{m.email}</span></span>
                 <span className="muted small">
-                  {m.role === "captain" ? "captain" : m.invited ? "invited" : "invite pending"}
+                  {m.role === "captain" ? "captain" : m.joined ? "joined" : m.invited ? "invited" : "invite pending"}
                 </span>
-                {m.role === "member" && team.members.length > MIN_MEMBERS && (
+                {isCaptain && m.role === "member" && team.members.length > MIN_MEMBERS && (
                   <button type="button" className="btn btn-ghost btn-sm" disabled={busy}
                     onClick={() => onRemove(m.email)} aria-label={`Remove ${m.name}`}>✕</button>
                 )}
@@ -78,7 +80,9 @@ function TeamView() {
           </ul>
           {info && <Notice tone="success">{info}</Notice>}
           {actionError && <ErrorNote message={actionError} />}
-          {team.members.length < MAX_MEMBERS ? (
+          {!isCaptain ? (
+            <p className="muted small">Your team captain manages who's on the team.</p>
+          ) : team.members.length < MAX_MEMBERS ? (
             <form className="stack" onSubmit={onInvite}>
               <span className="field-label">Invite a teammate</span>
               <div className="row">
@@ -93,14 +97,14 @@ function TeamView() {
             <p className="muted small">Your team is full ({MAX_MEMBERS} members). Remove someone to invite a replacement.</p>
           )}
         </Card>
-        <Card title="Team settings">
+        {isCaptain && <Card title="Team settings">
           <p className="muted small">Placeholder actions. None of these are wired up yet.</p>
           <div className="stack">
             <button className="btn btn-ghost">Edit team details</button>
             <button className="btn btn-ghost">Transfer captaincy</button>
             <button className="btn btn-danger">Leave team</button>
           </div>
-        </Card>
+        </Card>}
       </div>
     </div>
   );

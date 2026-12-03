@@ -13,6 +13,7 @@ import Contact from "./pages/Contact";
 import Faq from "./pages/Faq";
 import ForgotPassword from "./pages/ForgotPassword";
 import Home from "./pages/Home";
+import Join from "./pages/Join";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Profile from "./pages/Profile";
@@ -54,6 +55,7 @@ export default function App() {
           {/* Auth */}
           <Route path="login" element={<Login />} />
           <Route path="signup" element={<Signup />} />
+          <Route path="join" element={<Join />} />
           <Route path="forgot-password" element={<ForgotPassword />} />
           <Route path="verify-email" element={<VerifyEmail />} />
 

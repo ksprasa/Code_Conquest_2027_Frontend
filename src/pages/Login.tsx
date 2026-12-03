@@ -40,7 +40,8 @@ export default function Login() {
           </div>
           <button className="btn btn-primary btn-block" disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
         </form>
-        <p className="small muted center">No account? <Link to="/signup" className="link">Sign up</Link></p>
+        <p className="small muted center">No account? <Link to="/signup" className="link">Register a team</Link></p>
+        <p className="small muted center">Added to a team by your captain? <Link to="/join" className="link">Create your login</Link></p>
       </Card>
     </div>
   );

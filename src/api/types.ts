@@ -18,6 +18,8 @@ export interface TeamMember {
   role: "captain" | "member";
   /** Teammates only: whether their invite email has been sent. */
   invited?: boolean;
+  /** Teammates only: whether they've created and verified their own login. */
+  joined?: boolean;
 }
 
 export interface Team {
@@ -106,6 +108,14 @@ export const MAX_TEAMMATES = 2;
 export interface TeammateInput {
   name: string;
   email: string;
+}
+
+/** An invited teammate creating their own login. `email` must be the invited address. */
+export interface JoinRequest {
+  username: string;
+  email: string;
+  password: string;
+  displayName: string;
 }
 
 export interface SignupRequest {
