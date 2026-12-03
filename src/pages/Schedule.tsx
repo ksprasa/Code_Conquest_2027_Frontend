@@ -2,7 +2,7 @@ import { PageHeader } from "../components/ui";
 
 const events = [
   { date: "Nov 20, 2026", title: "Registration opens", body: "Sign up and register your team.", done: true },
-  { date: "Dec 4–10, 2026", title: "Prelims (1v1, Elo paired)", body: "Ranked matches run continuously. You can still register and join during prelims." },
+  { date: "Dec 4–10, 2026", title: "Prelims (1v1, Elo paired)", body: "Submit your bot and we run ranked rounds, updating the leaderboard after each one. You can still register and join during prelims." },
   { date: "Dec 10, 2026", title: "Registration closes", body: "Registration closes when prelims end." },
   { date: "Jan 4, 2027", title: "Finals (free-for-all)", body: "Top teams compete live." },
 ];
