@@ -5,6 +5,7 @@ import { useAuth } from "../auth";
 const links = [
   { to: "/rules", label: "Rules" },
   { to: "/leaderboard", label: "Leaderboard" },
+  { to: "/viewer", label: "Viewer" },
   { to: "/about", label: "About" },
   { to: "/schedule", label: "Schedule" },
 ];
