@@ -56,8 +56,8 @@ export default function Signup() {
 
           <fieldset className="fieldset">
             <legend>Team</legend>
-            <Field label="Team name" hint="3–24 letters, digits, spaces, _ or -. Shown on the leaderboard.">
-              <input required minLength={3} maxLength={24} value={teamName} onChange={(e) => setTeamName(e.target.value)} />
+            <Field label="Team name" hint="3–50 letters, digits, spaces, _ or -. Shown on the leaderboard.">
+              <input required minLength={3} maxLength={50} value={teamName} onChange={(e) => setTeamName(e.target.value)} />
             </Field>
             {mates.map((m, i) => (
               <div key={i} className="stack">
