@@ -9,7 +9,7 @@ Write one program that commands a fleet of rovers: mine ore, haul it home, fight
 - Each team starts with **2 rovers** and **100 ore** next to its **vault**.
 - Every turn your program reads what its rovers can see and answers with one command per rover: move, mine, attack, hand over cargo or scan for mines.
 - Ore you carry home goes into your **bank**. The bank is both your **score** and your **money**: you spend it on new rovers and upgrades.
-- Games last up to **300 turns**. Every game is **1v1**.
+- Games last up to **300 turns**. Prelim games are **1v1**.
 
 ## What's in the game
 

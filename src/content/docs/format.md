@@ -20,7 +20,7 @@ Once a team is eliminated the game ends and the other team wins.
 
 ## The competition
 
-- Every game is **1v1**. Pairing is Elo based.
+- Prelim games are **1v1**. Pairing is Elo based. The finals are a free-for-all among the top teams.
 - A match is a series of games on different maps. The team that wins the most games wins the match.
-- Games are played on a fixed set of **20 tournament maps**, square and rectangular (from 24×40 up to 48×32). They are listed in the starter kit (`Engine/maps/maps.json`) so you can practise on every one. Every map is mirrored, so both sides get the same layout.
+- Games are played on a fixed set of **20 tournament maps**, square and rectangular (from 24×40 up to 48×32). They are listed in the starter kit (`Engine/maps/maps.json`) so you can practise on every one. Every map is symmetric, so both sides get the same layout.
 - Prelims run **Dec 4–10**. The **finals are on Jan 4**; details will be announced later.
