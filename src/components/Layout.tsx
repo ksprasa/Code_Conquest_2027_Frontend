@@ -4,6 +4,7 @@ import { useAuth } from "../auth";
 
 const links = [
   { to: "/rules", label: "Rules" },
+  { to: "/leaderboard", label: "Leaderboard" },
   { to: "/about", label: "About" },
   { to: "/schedule", label: "Schedule" },
 ];
@@ -56,6 +57,7 @@ export default function Layout() {
             {user ? (
               <>
                 <NavLink to="/team">Team</NavLink>
+                <NavLink to="/submit">Submit</NavLink>
                 <NavLink to="/profile">{user.displayName}</NavLink>
                 <button className="btn btn-ghost btn-sm" onClick={logout}>Log out</button>
               </>

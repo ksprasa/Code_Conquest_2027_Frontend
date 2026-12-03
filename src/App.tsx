@@ -14,12 +14,14 @@ import Docs from "./pages/Docs";
 import Faq from "./pages/Faq";
 import ForgotPassword from "./pages/ForgotPassword";
 import Home from "./pages/Home";
+import Leaderboard from "./pages/Leaderboard";
 import Join from "./pages/Join";
 import Login from "./pages/Login";
 import NotFound from "./pages/NotFound";
 import Profile from "./pages/Profile";
 import Schedule from "./pages/Schedule";
 import Signup from "./pages/Signup";
+import Submit from "./pages/Submit";
 import Team from "./pages/Team";
 import VerifyEmail from "./pages/VerifyEmail";
 
@@ -52,7 +54,7 @@ export default function App() {
           <Route path="schedule" element={<Schedule />} />
           <Route path="faq" element={<Faq />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="leaderboard" element={<ComingSoon what="Leaderboard" />} />
+          <Route path="leaderboard" element={<Leaderboard />} />
           <Route path="matches/*" element={<ComingSoon what="Matches" />} />
           <Route path="viewer" element={<ComingSoon what="Replay viewer" />} />
 
@@ -66,7 +68,7 @@ export default function App() {
           {/* Signed-in (TODO: wrap in a <RequireAuth> guard once backend auth exists) */}
           <Route path="register-team" element={<RegisterTeamRedirect />} />
           <Route path="team" element={<Team />} />
-          <Route path="submit" element={<ComingSoon what="Bot submissions" />} />
+          <Route path="submit" element={<Submit />} />
           <Route path="profile" element={<Profile />} />
 
           {/* Organisers (TODO: admin role guard) */}

@@ -22,6 +22,12 @@ const USE_MOCKS = (import.meta.env.VITE_USE_MOCKS ?? "true") !== "false";
 /** Auth is implemented in the Rust backend, so it can go live while everything else is mocked. */
 const MOCK_AUTH = (import.meta.env.VITE_MOCK_AUTH ?? String(USE_MOCKS)) !== "false";
 
+/**
+ * Submissions and the leaderboard are live in the Rust backend, so they default to the real
+ * API regardless of VITE_USE_MOCKS. Set VITE_MOCK_SUBMISSIONS=true to develop without a backend.
+ */
+const MOCK_SUBMISSIONS = import.meta.env.VITE_MOCK_SUBMISSIONS === "true";
+
 export const TOKEN_KEY = "cc_token";
 
 export class ApiError extends Error {
@@ -103,9 +109,9 @@ export const teams = {
 
 // ---------- Submissions ----------
 export const submissions = {
-  list: () => (USE_MOCKS ? mock(mockSubmissions) : request<Submission[]>("/submissions")),
+  list: () => (MOCK_SUBMISSIONS ? mock(mockSubmissions) : request<Submission[]>("/submissions")),
   upload: (file: File, language: Language, notes: string) => {
-    if (USE_MOCKS) {
+    if (MOCK_SUBMISSIONS) {
       return mock<Submission>({
         id: `s${Date.now()}`, teamId: "t1", fileName: file.name, language, notes,
         status: "queued", uploadedAt: new Date().toISOString(), isActive: false,
@@ -118,7 +124,7 @@ export const submissions = {
     return request<Submission>("/submissions", { method: "POST", body: form });
   },
   setActive: (id: string) =>
-    USE_MOCKS ? mock(undefined) : request<void>(`/submissions/${id}/activate`, { method: "POST" }),
+    MOCK_SUBMISSIONS ? mock(undefined) : request<void>(`/submissions/${id}/activate`, { method: "POST" }),
 };
 
 // ---------- Matches ----------
@@ -134,12 +140,17 @@ export const matches = {
 
 // ---------- Leaderboard & announcements ----------
 export const leaderboard = {
-  get: () => (USE_MOCKS ? mock(mockLeaderboard) : request<LeaderboardEntry[]>("/leaderboard")),
+  get: () => (MOCK_SUBMISSIONS ? mock(mockLeaderboard) : request<LeaderboardEntry[]>("/leaderboard")),
+};
+
+/** Public switches, e.g. whether bot uploads are open yet. */
+export const status = {
+  get: () => (MOCK_SUBMISSIONS ? mock({ submissionsOpen: true }) : request<{ submissionsOpen: boolean }>("/status")),
 };
 
 export const announcements = {
   list: () => (USE_MOCKS ? mock(mockAnnouncements) : request<Announcement[]>("/announcements")),
 };
 
-export const api = { auth, users, teams, submissions, matches, leaderboard, announcements };
+export const api = { auth, users, teams, submissions, matches, leaderboard, announcements, status };
 export default api;
