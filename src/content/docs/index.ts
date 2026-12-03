@@ -18,7 +18,8 @@ export const DOC_GROUPS: { title: string; pages: string[] }[] = [
     title: "Game rules",
     pages: ["the-map", "rovers", "movement", "mining", "transfers", "oil", "portals", "mines", "combat", "vaults-and-raids", "vision", "upgrades"],
   },
-  { title: "Competing", pages: ["format", "conduct"] },
+  { title: "Tools", pages: ["cli", "vscode"] },
+  { title: "Competing", pages: ["submitting", "format", "conduct"] },
   { title: "Advanced", pages: ["turn-order", "bot-api", "limits", "config"] },
 ];
 

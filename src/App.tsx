@@ -9,6 +9,7 @@ import Layout from "./components/Layout";
 import About from "./pages/About";
 import Admin from "./pages/Admin";
 import ComingSoon from "./pages/ComingSoon";
+import Viewer from "./pages/Viewer";
 import Contact from "./pages/Contact";
 import Docs from "./pages/Docs";
 import Faq from "./pages/Faq";
@@ -56,7 +57,7 @@ export default function App() {
           <Route path="contact" element={<Contact />} />
           <Route path="leaderboard" element={<Leaderboard />} />
           <Route path="matches/*" element={<ComingSoon what="Matches" />} />
-          <Route path="viewer" element={<ComingSoon what="Replay viewer" />} />
+          <Route path="viewer" element={<Viewer />} />
 
           {/* Auth */}
           <Route path="login" element={<Login />} />
