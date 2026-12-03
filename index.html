@@ -8,7 +8,21 @@
     <script>(function(){var t;try{t=localStorage.getItem("theme")}catch(e){}if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t})()</script>
     <title>Code Conquest</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <!-- Fonts load without blocking first paint (a slow/blocked Google Fonts must not leave the page blank). -->
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" /></noscript>
+    <script>
+      // If the app's JS/CSS fails to load (e.g. a cached index.html pointing at assets from an
+      // older deploy that no longer exist), reload once to pick up the current index.html.
+      window.addEventListener("error", function (e) {
+        var t = e.target;
+        if (!t || (t.tagName !== "SCRIPT" && t.tagName !== "LINK")) return;
+        var src = t.src || t.href || "";
+        if (src.indexOf(location.origin + "/assets/") !== 0) return;
+        try { if (sessionStorage.getItem("cc_reloaded")) return; sessionStorage.setItem("cc_reloaded", "1"); } catch (_) {}
+        location.reload();
+      }, true);
+    </script>
   </head>
   <body>
     <div id="root"></div>
