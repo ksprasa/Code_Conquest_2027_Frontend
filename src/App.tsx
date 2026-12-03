@@ -10,6 +10,7 @@ import About from "./pages/About";
 import Admin from "./pages/Admin";
 import ComingSoon from "./pages/ComingSoon";
 import Contact from "./pages/Contact";
+import Docs from "./pages/Docs";
 import Faq from "./pages/Faq";
 import ForgotPassword from "./pages/ForgotPassword";
 import Home from "./pages/Home";
@@ -45,8 +46,9 @@ export default function App() {
           {/* Public */}
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
-          <Route path="rules/*" element={<ComingSoon what="Rules" />} />
-          <Route path="docs" element={<ComingSoon what="Bot API" />} />
+          <Route path="rules" element={<Docs />} />
+          <Route path="rules/:slug" element={<Docs />} />
+          <Route path="docs" element={<Navigate to="/rules/bot-api" replace />} />
           <Route path="schedule" element={<Schedule />} />
           <Route path="faq" element={<Faq />} />
           <Route path="contact" element={<Contact />} />

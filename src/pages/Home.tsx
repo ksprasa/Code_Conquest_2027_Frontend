@@ -28,11 +28,11 @@ export default function Home() {
             </h1>
             <p className="hero-lead rise" style={{ animationDelay: "420ms" }}>
               One program, a fleet of rovers. Explore the map, outthink your rivals and bank more than anyone else.
-              Full rules drop when prelims open.
             </p>
             <div className="hero-cta rise" style={{ animationDelay: "520ms" }}>
               <Link to="/signup" className="btn btn-primary btn-glow">Join the competition</Link>
               <Link to="/rules" className="btn btn-hero-ghost">Read the rules</Link>
+              <a href="/downloads/code-conquest-starter-kit.zip" download className="btn btn-hero-ghost">Download the starter kit</a>
             </div>
             <div className="hero-facts rise" style={{ animationDelay: "620ms" }}>
               {FACTS.map(([n, l]) => <div key={l}><strong>{n}</strong><span>{l}</span></div>)}
