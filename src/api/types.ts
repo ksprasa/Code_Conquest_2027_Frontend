@@ -78,7 +78,7 @@ export interface LeaderboardEntry {
   elo: number;
   wins: number;
   losses: number;
-  trend: number; // elo change over last 24h
+  trend?: number; // unused by the UI; backend may still send it
 }
 
 export interface Announcement {

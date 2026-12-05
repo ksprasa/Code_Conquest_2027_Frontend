@@ -19,14 +19,13 @@ export default function Leaderboard() {
         {loading ? <Loading /> : error ? <ErrorNote message={error} /> : (
           <div className="table-wrap">
             <table className="table">
-              <thead><tr><th>#</th><th>Team</th><th className="num">Elo</th><th className="num">24h</th><th className="num">W–L</th></tr></thead>
+              <thead><tr><th>#</th><th>Team</th><th className="num">Elo</th><th className="num">W–L</th></tr></thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.teamId} className={r.rank <= 3 ? `podium podium-${r.rank}` : ""}>
                     <td className="mono">{r.rank}</td>
                     <td><strong>{r.teamName}</strong></td>
                     <td className="num mono">{r.elo}</td>
-                    <td className={`num mono ${r.trend > 0 ? "text-green" : r.trend < 0 ? "text-red" : "muted"}`}>{r.trend > 0 ? `+${r.trend}` : r.trend}</td>
                     <td className="num mono">{r.wins}–{r.losses}</td>
                   </tr>
                 ))}
