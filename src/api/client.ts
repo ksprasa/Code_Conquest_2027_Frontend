@@ -81,6 +81,14 @@ export const auth = {
   resendOtp: (email: string) =>
     MOCK_AUTH ? mock<MessageResponse>({ ok: true, message: "mock" })
       : request<MessageResponse>("/auth/otp/send", post({ email })),
+  /** Mails a reset code to any registered account (same reply whether or not it exists). */
+  forgotPassword: (email: string) =>
+    MOCK_AUTH ? mock<MessageResponse>({ ok: true, message: "mock" })
+      : request<MessageResponse>("/auth/password/forgot", post({ email })),
+  /** Emailed code + new password; signs the user in. */
+  resetPassword: (email: string, code: string, password: string) =>
+    MOCK_AUTH ? mock<AuthResponse>({ user: { ...mockUser, email }, token: "mock-token" })
+      : request<AuthResponse>("/auth/password/reset", post({ email, code, password })),
   logout: () => (MOCK_AUTH ? mock(undefined) : request<void>("/auth/logout", { method: "POST" })),
   me: () => (MOCK_AUTH ? mock(mockUser) : request<User>("/auth/me")),
 };

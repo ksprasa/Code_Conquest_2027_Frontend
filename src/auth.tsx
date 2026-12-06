@@ -16,6 +16,8 @@ interface AuthState {
   join: (body: JoinRequest) => Promise<void>;
   verifyOtp: (email: string, code: string) => Promise<void>;
   resendOtp: (email: string) => Promise<void>;
+  forgotPassword: (email: string) => Promise<void>;
+  resetPassword: (email: string, code: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
 }
 
@@ -63,6 +65,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     join: async (body) => { await api.auth.join(body); },
     verifyOtp: async (email, code) => { const r = await api.auth.verifyOtp(email, code); persist(r.user, r.token); },
     resendOtp: async (email) => { await api.auth.resendOtp(email); },
+    forgotPassword: async (email) => { await api.auth.forgotPassword(email); },
+    resetPassword: async (email, code, password) => {
+      const r = await api.auth.resetPassword(email, code, password); persist(r.user, r.token);
+    },
     logout: async () => {
       try { await api.auth.logout(); } finally { persist(null); }
     },
