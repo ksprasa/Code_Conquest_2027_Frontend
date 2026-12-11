@@ -23,6 +23,8 @@ import Schedule from "./pages/Schedule";
 import Signup from "./pages/Signup";
 import Submit from "./pages/Submit";
 import Team from "./pages/Team";
+import { REGISTRATIONS_OPEN } from "./flags";
+import RegistrationsClosed from "./pages/RegistrationsClosed";
 import VerifyEmail from "./pages/VerifyEmail";
 
 function ScrollToTop() {
@@ -36,7 +38,7 @@ function ScrollToTop() {
 /** Teams are registered as part of signup; keep old /register-team links working. */
 function RegisterTeamRedirect() {
   const { user } = useAuth();
-  return <Navigate to={user ? "/team" : "/signup"} replace />;
+  return <Navigate to={user ? "/team" : REGISTRATIONS_OPEN ? "/signup" : "/login"} replace />;
 }
 
 export default function App() {
@@ -59,8 +61,8 @@ export default function App() {
 
           {/* Auth */}
           <Route path="login" element={<Login />} />
-          <Route path="signup" element={<Signup />} />
-          <Route path="join" element={<Join />} />
+          <Route path="signup" element={REGISTRATIONS_OPEN ? <Signup /> : <RegistrationsClosed />} />
+          <Route path="join" element={REGISTRATIONS_OPEN ? <Join /> : <RegistrationsClosed />} />
           <Route path="forgot-password" element={<ForgotPassword />} />
           <Route path="verify-email" element={<VerifyEmail />} />
 

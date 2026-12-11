@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Link } from "react-router-dom";
 import api from "../api/client";
+import { REGISTRATIONS_OPEN } from "../flags";
 import HeroBackdrop from "../components/HeroBackdrop";
 import MiniReplay from "../components/MiniReplay";
 import { Card, Loading } from "../components/ui";
@@ -46,7 +47,9 @@ export default function Home() {
               One program, a fleet of rovers. Explore the map, outthink your rivals and bank more than anyone else.
             </p>
             <div className="hero-cta rise" style={{ animationDelay: "520ms" }}>
-              <Link to="/signup" className="btn btn-primary btn-glow">Join the competition</Link>
+              {REGISTRATIONS_OPEN
+                ? <Link to="/signup" className="btn btn-primary btn-glow">Join the competition</Link>
+                : <Link to="/viewer" className="btn btn-primary btn-glow">Watch a replay</Link>}
               <Link to="/rules" className="btn btn-hero-ghost">Read the rules</Link>
               <a href="/downloads/code-conquest-starter-kit.zip" download className="btn btn-hero-ghost">Download the starter kit</a>
             </div>

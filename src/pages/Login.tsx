@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth";
+import { REGISTRATIONS_OPEN } from "../flags";
 import { ApiError } from "../api/client";
 import { Card, ErrorNote, Field } from "../components/ui";
 
@@ -40,8 +41,14 @@ export default function Login() {
           </div>
           <button className="btn btn-primary btn-block" disabled={busy}>{busy ? "Logging in…" : "Log in"}</button>
         </form>
-        <p className="small muted center">No account? <Link to="/signup" className="link">Register a team</Link></p>
-        <p className="small muted center">Added to a team by your captain? <Link to="/join" className="link">Create your login</Link></p>
+        {REGISTRATIONS_OPEN ? (
+          <>
+            <p className="small muted center">No account? <Link to="/signup" className="link">Register a team</Link></p>
+            <p className="small muted center">Added to a team by your captain? <Link to="/join" className="link">Create your login</Link></p>
+          </>
+        ) : (
+          <p className="small muted center">Registrations are closed.</p>
+        )}
       </Card>
     </div>
   );

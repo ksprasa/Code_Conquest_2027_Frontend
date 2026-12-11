@@ -3,6 +3,7 @@ import { Navigate } from "react-router-dom";
 import api from "../api/client";
 import { MAX_TEAMMATES, MIN_TEAMMATES, type Team as TeamData } from "../api/types";
 import { useAuth } from "../auth";
+import { REGISTRATIONS_OPEN } from "../flags";
 import { Card, ErrorNote, Loading, Notice, PageHeader, Stat } from "../components/ui";
 import { formatDate, useAsync } from "../hooks";
 
@@ -90,6 +91,8 @@ function TeamView({ email }: { email: string }) {
           {actionError && <ErrorNote message={actionError} />}
           {!isCaptain ? (
             <p className="muted small">Your team captain manages who's on the team.</p>
+          ) : !REGISTRATIONS_OPEN ? (
+            <p className="muted small">Registrations are closed, so new teammates can't be invited.</p>
           ) : team.members.length < MAX_MEMBERS ? (
             <form className="stack" onSubmit={onInvite}>
               <span className="field-label">Invite a teammate</span>

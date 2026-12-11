@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import { useAuth } from "../auth";
+import { REGISTRATIONS_OPEN } from "../flags";
 
 const links = [
   { to: "/rules", label: "Rules" },
@@ -65,7 +66,7 @@ export default function Layout() {
             ) : (
               <>
                 <NavLink to="/login">Log in</NavLink>
-                <Link to="/signup" className="btn btn-primary btn-sm">Sign up</Link>
+                {REGISTRATIONS_OPEN && <Link to="/signup" className="btn btn-primary btn-sm">Sign up</Link>}
               </>
             )}
           </nav>

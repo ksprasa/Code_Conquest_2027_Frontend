@@ -66,7 +66,7 @@ export default function Submit() {
   return (
     <div className="container page">
       <PageHeader title="Submit your bot" subtitle="Your active submission is used for ranked matches." />
-      {!open && <Notice tone="info">Submissions open with prelims. You can already see your team's history below.</Notice>}
+      {!open && <Notice tone="info">Submissions are closed. Final submissions were taken at 00:00 on 11 Dec. Your team's history is below.</Notice>}
       <div className="grid-2">
         <Card title="Upload">
           {msg && <Notice tone="success">{msg}</Notice>}
